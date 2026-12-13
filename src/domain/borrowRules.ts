@@ -7,6 +7,7 @@
 // - ทำผิดกฎให้ throw new Error("เหตุผลที่อ่านรู้เรื่อง")
 //
 // วิธีทำ: ลบบรรทัด return todo(...) ของฟังก์ชันนั้นทิ้ง แล้วเขียนโค้ดเอง
+import { it } from "vitest";
 import type { Equipment } from "../types";
 
 /** ยืมพร้อมกันได้ไม่เกินกี่ชิ้นต่อคน */
@@ -21,7 +22,8 @@ function countHeld(items: readonly Equipment[], userId: string): number {
 
 /** คืนเฉพาะอุปกรณ์ที่ status เป็น "available" */
 export function listAvailable(items: readonly Equipment[]): Equipment[] {
-  return todo("CP2 listAvailable", items);
+  return items.filter((i) => i.status === "available")
+
 }
 
 /**
@@ -32,7 +34,19 @@ export function listAvailable(items: readonly Equipment[]): Equipment[] {
  * ไม่ผ่านข้อไหนให้ return false (ไม่ต้อง throw)
  */
 export function canBorrow(items: readonly Equipment[], id: number, userId: string): boolean {
-  return todo("CP2 canBorrow", items, id, userId, countHeld);
+  if (!items.find((i) => i.id === id)) {
+    return false
+  }
+  else {
+  }
+  if (!listAvailable(items).find((i) => i.id === id)) {
+    return false
+  }
+  if (countHeld(items, userId) >= MAX_BORROW) {
+    return false
+
+  }
+  return true;
 }
 
 // ---------- CP3 ----------
@@ -42,7 +56,12 @@ export function canBorrow(items: readonly Equipment[], id: number, userId: strin
  * ถ้า canBorrow เป็น false ให้ throw
  */
 export function borrowItem(items: readonly Equipment[], id: number, userId: string): Equipment[] {
-  return todo("CP3 borrowItem", items, id, userId);
+  // return todo("CP3 borrowItem", items, id, userId);
+  if (canBorrow(items, id, userId) == true) {
+    return items.map((i) => i.id === id ? { ...i, status: "borrowed", borrowedBy: userId } : i);
+  } else {
+    throw new Error("Erorr");
+  }
 }
 
 /**
@@ -50,7 +69,12 @@ export function borrowItem(items: readonly Equipment[], id: number, userId: stri
  * ถ้าไม่มี id นี้ หรือชิ้นนั้นไม่ได้ถูกยืมอยู่ ให้ throw
  */
 export function returnItem(items: readonly Equipment[], id: number): Equipment[] {
-  return todo("CP3 returnItem", items, id);
+
+  if (items.find((i) => i.id === id && i.status === "borrowed")) {
+    return items.map((i) => i.id === id ? { ...i, status: "available", borrowedBy: undefined } : i);
+  } else {
+    throw new Error("Erorr");
+  }
 }
 
 // ---------- CP4 ----------
@@ -62,7 +86,10 @@ export function returnItem(items: readonly Equipment[], id: number): Equipment[]
  *   ระวัง: items.length + 1 ได้ id ซ้ำ หลังลบรายการกลางออก
  */
 export function addItem(items: readonly Equipment[], name: string): Equipment[] {
-  return todo("CP4 addItem", items, name);
+  // return items.push
+  var item_add = {id: Math.max(0, ...items.map((i) => i.id)) + 1, name: name.trim() ,status: "available"}
+  return items.map((i) =>)
+  // return todo("CP4 addItem", items, name);
 }
 
 /** คืน array ใหม่ที่ไม่มีอุปกรณ์ id นี้ */
