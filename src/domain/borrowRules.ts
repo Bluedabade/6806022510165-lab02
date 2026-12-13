@@ -86,15 +86,20 @@ export function returnItem(items: readonly Equipment[], id: number): Equipment[]
  *   ระวัง: items.length + 1 ได้ id ซ้ำ หลังลบรายการกลางออก
  */
 export function addItem(items: readonly Equipment[], name: string): Equipment[] {
-  // return items.push
-  var item_add = {id: Math.max(0, ...items.map((i) => i.id)) + 1, name: name.trim() ,status: "available"}
-  return items.map((i) =>)
-  // return todo("CP4 addItem", items, name);
+  // return it
+  var checked_id = Math.max(0, ...items.map((i) => i.id)) + 1
+  var trimed_name = name.trim()
+  if (trimed_name == "") {
+    throw new Error("Error");
+  }
+  var item_add = { id: checked_id, name: trimed_name, status: "available" }
+  
+  return [...items, item_add]
 }
 
 /** คืน array ใหม่ที่ไม่มีอุปกรณ์ id นี้ */
 export function removeItem(items: readonly Equipment[], id: number): Equipment[] {
-  return todo("CP4 removeItem", items, id);
+      return items.filter((i) => i.id !== id);
 }
 
 // ตัวช่วยของ Starter Kit: ฟังก์ชันที่ยังไม่ได้เขียนจะ throw ข้อความนี้ให้เห็นในผลเทส
