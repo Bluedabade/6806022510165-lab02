@@ -181,4 +181,4 @@ git push
 
 ## ใช้ AI ตรงไหน
 
-- ใช้ ChatGPT Codex ช่วยเติม type และกฎระบบ CP1–CP4 เขียน render และ event CP5–CP6 ตรวจผลเทสและ typecheck และร่างคำตอบ CP7 จากผลเทส
+- ใช้ ChatGPT Codex ช่วยเติม type และกฎระบบ CP1–CP4 
